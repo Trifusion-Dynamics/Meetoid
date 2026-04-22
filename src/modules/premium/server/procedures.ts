@@ -10,39 +10,76 @@ import {
 
 export const premiumRouter = createTRPCRouter({
   getCurrentSubscription: protectedProcedure.query(async ({ ctx }) => {
-    const customer = await polarClient.customers.getStateExternal({
-      externalId: ctx.auth.user.id,
-    });
+    if (ctx.auth.user.isPremium) {
+      return {
+        name: "Pro",
+        description: "Local Premium Simulation",
+        isArchived: false,
+        id: "mock-pro-plan",
+      } as any;
+    }
 
-    const subscription = customer.activeSubscriptions[0];
-
-    if (!subscription) {
+    if (!process.env.POLAR_ACCESS_TOKEN) {
       return null;
     }
 
-    const product = await polarClient.products.get({
-      id: subscription.productId,
-    });
+    try {
+      const customer = await polarClient.customers.getStateExternal({
+        externalId: ctx.auth.user.id,
+      });
 
-    return product;
+      const subscription = customer.activeSubscriptions[0];
+
+      if (!subscription) {
+        return null;
+      }
+
+      const product = await polarClient.products.get({
+        id: subscription.productId,
+      });
+
+      return product;
+    } catch (error) {
+      console.error("Error fetching subscription:", error);
+      return null;
+    }
   }),
   getProducts: protectedProcedure.query(async () => {
-    const products = await polarClient.products.list({
-      isArchived: false,
-      isRecurring: true,
-      sorting: ["price_amount"],
-    });
+    if (!process.env.POLAR_ACCESS_TOKEN) {
+      return [];
+    }
 
-    return products.result.items;
+    try {
+      const products = await polarClient.products.list({
+        isArchived: false,
+        isRecurring: true,
+        sorting: ["price_amount"],
+      });
+
+      return products.result.items;
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      return [];
+    }
   }),
   getFreeUsage: protectedProcedure.query(async ({ ctx }) => {
-    const customer = await polarClient.customers.getStateExternal({
-      externalId: ctx.auth.user.id,
-    });
+    let isPremium = ctx.auth.user.isPremium;
 
-    const subscription = customer.activeSubscriptions[0];
+    if (!isPremium && process.env.POLAR_ACCESS_TOKEN) {
+      try {
+        const customer = await polarClient.customers.getStateExternal({
+          externalId: ctx.auth.user.id,
+        });
+        const subscription = customer.activeSubscriptions[0];
+        if (subscription) {
+          isPremium = true;
+        }
+      } catch (error) {
+        console.error("Error fetching free usage state:", error);
+      }
+    }
 
-    if (subscription) {
+    if (isPremium) {
       return null;
     }
 

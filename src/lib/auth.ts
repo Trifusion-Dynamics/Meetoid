@@ -23,16 +23,16 @@ export const auth = betterAuth({
       }),
     ] : []),
   ],
-  // socialProviders: {
-  //   github: { 
-  //     clientId: process.env.GITHUB_CLIENT_ID as string, 
-  //     clientSecret: process.env.GITHUB_CLIENT_SECRET as string, 
-  //   },
-  //   google: { 
-  //     clientId: process.env.GOOGLE_CLIENT_ID as string, 
-  //     clientSecret: process.env.GOOGLE_CLIENT_SECRET as string, 
-  //   }, 
-  // },
+  socialProviders: {
+    github: { 
+      clientId: process.env.GITHUB_CLIENT_ID as string, 
+      clientSecret: process.env.GITHUB_CLIENT_SECRET as string, 
+    },
+    google: { 
+      clientId: process.env.GOOGLE_CLIENT_ID as string, 
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string, 
+    }, 
+  },
   emailAndPassword: {
     enabled: true,
   },
@@ -44,6 +44,10 @@ export const auth = betterAuth({
   }),
   advanced: {
     trustHost: true,
+    trustedOrigins: [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+    ],
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
