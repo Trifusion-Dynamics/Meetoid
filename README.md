@@ -1,62 +1,78 @@
-# Meet AI
+# Meetoid 🤖✨
 
-AI-powered video call application with real-time agents, meeting summaries, and post-call features.
-
-## Features
-
-- 🤖 AI-powered video calls with custom agents
-- 📞 Real-time video & chat using Stream SDK
-- 📝 Automatic meeting summaries & transcripts
-- 🔍 Smart transcript search & video playback
-- 💳 Subscription management with Polar
-- 🔐 Authentication with Better Auth
-- 📱 Mobile responsive design
-- ⚙️ Background jobs with Inngest
-
-## Tech Stack
-
-- Next.js 15
-- React 19
-- Tailwind v4
-- Shadcn/ui
-- tRPC
-- DrizzleORM
-- Neon Database
-- OpenAI
-- Stream Video & Chat
-- Better Auth
-- Inngest
-- Polar
-
-## Development Flow
-
-```bash
-# Install dependencies (use --legacy-peer-deps for React 19 compatibility)
-npm install --legacy-peer-deps
-
-# Start development servers
-npm run dev          # Start Next.js development server
-npm run dev:webhook  # Start webhook server (requires ngrok static domain in package.json)
-npx inngest-cli@latest dev  # Start Inngest development server
-```
-
-## Additional Commands
-
-```bash
-# Database
-npm run db:push      # Push database changes
-npm run db:studio    # Open database studio
-
-# Production
-npm run build        # Build for production
-npm run start        # Start production server
-```
-
-> Note: For `dev:webhook` to work, you need to add your ngrok static domain to the script in `package.json`:
-> ```json
-> "dev:webhook": "ngrok http --url=[YOUR_NGROK_STATIC_DOMAIN] 3000"
-> ```
+**Meetoid** is a state-of-the-art, AI-powered meeting companion designed to transform your professional workflow. From real-time AI agents to automated summaries and high-end glassmorphism design, Meetoid brings the future of productivity to your meetings.
 
 ---
 
-Created by [Arun Kumar Bind](https://github.com/abx15)
+## 🚀 Features
+
+- **🤖 Custom AI Agents**: Create and deploy specialized AI agents that attend your meetings, take notes, and provide strategic insights.
+- **📞 Premium Video & Chat**: Seamless real-time interaction powered by Stream SDK with a futuristic, low-latency interface.
+- **📝 Intelligent Summaries**: Automatic transcripts and smart summaries using OpenAI models to capture every critical detail.
+- **💳 Pro Tier Management**: Integrated subscription logic with Polar.sh and local "Premium Simulation" for development.
+- **💎 Futuristic UI**: A stunning "Glassmorphism" design system with deep neon accents and smooth micro-animations.
+- **🔐 Social Authentication**: Secure and fast login via Google, GitHub, or traditional credentials powered by Better Auth.
+- **🛠️ Developer-First**: Robust background jobs with Inngest and a type-safe tRPC backend.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Runtime**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Database**: [Neon PostgreSQL](https://neon.tech/) & [Drizzle ORM](https://orm.drizzle.team/)
+- **Auth**: [Better Auth](https://better-auth.com/)
+- **AI**: [OpenAI API](https://openai.com/)
+- **Video**: [Stream SDK](https://getstream.io/)
+- **Billing**: [Polar.sh](https://polar.sh/)
+- **Jobs**: [Inngest](https://www.inngest.com/)
+
+---
+
+## ⚡ Quick Start
+
+### 1. Clone & Install
+```bash
+git clone https://github.com/Trifusion-Dynamics/Meetoid.git
+cd Meetoid
+npm install --legacy-peer-deps
+```
+
+### 2. Environment Setup
+Copy the `.env.example` (if available) or create a `.env` file with:
+```env
+DATABASE_URL=your_neon_db_url
+BETTER_AUTH_SECRET=your_secret
+BETTER_AUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=...
+GITHUB_CLIENT_ID=...
+OPENAI_API_KEY=...
+```
+
+### 3. Initialize Database
+```bash
+npm run db:push    # Sync schema with Neon
+npx tsx src/db/seed.ts  # Seed test users (Premium & Free)
+```
+
+### 4. Run Development
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see the magic.
+
+---
+
+## 🧪 Testing Credentials
+For local testing, we provide two pre-configured accounts:
+- **Premium User**: `premium@example.com` / `password123`
+- **Free User**: `free@example.com` / `password123`
+
+---
+
+## 🏗️ Architecture
+Meetoid follows a modular architecture in `src/modules`, separating concerns between UI, Server, and Components for high maintainability and scalability.
+
+---
+
+Created with ❤️ by the **Trifusion Dynamics** team.
+Maintained by [Arun Kumar Bind](https://github.com/abx15)
