@@ -8,6 +8,7 @@ export const user = pgTable("user", {
   emailVerified: boolean('email_verified').$defaultFn(() => false).notNull(),
   image: text('image'),
   password: text('password'),
+  isPremium: boolean('is_premium').default(false),
   createdAt: timestamp('created_at').$defaultFn(() => /* @__PURE__ */ new Date()).notNull(),
   updatedAt: timestamp('updated_at').$defaultFn(() => /* @__PURE__ */ new Date()).notNull()
 });

@@ -27,22 +27,26 @@ export const DashboardNavbar = () => {
   return (
     <>
       <DashboardCommand open={commandOpen} setOpen={setCommandOpen} />
-      <nav className="flex px-4 gap-x-2 items-center py-3 border-b bg-background">
-        <Button className="size-9" variant="outline" onClick={toggleSidebar}>
+      <nav className="flex px-6 gap-x-4 items-center py-4 border-b border-white/5 glass sticky top-0 z-50">
+        <Button 
+          className="size-10 rounded-xl bg-secondary/50 hover:bg-secondary border-white/5 transition-all" 
+          variant="outline" 
+          onClick={toggleSidebar}
+        >
           {(state === "collapsed" || isMobile) 
-            ?  <PanelLeftIcon className="size-4" /> 
-            : <PanelLeftCloseIcon className="size-4" />
+            ?  <PanelLeftIcon className="size-5 text-muted-foreground" /> 
+            : <PanelLeftCloseIcon className="size-5 text-muted-foreground" />
           }
         </Button>
         <Button
-          className="h-9 w-[240px] justify-start font-normal text-muted-foreground hover:text-muted-foreground"
+          className="h-10 w-[280px] rounded-xl justify-start font-normal text-muted-foreground bg-secondary/30 hover:bg-secondary/50 border-white/5 transition-all group"
           variant="outline"
           size="sm"
           onClick={() => setCommandOpen((open) => !open)}
         >
-          <SearchIcon />
-          Search
-          <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+          <SearchIcon className="size-4 mr-2 group-hover:text-primary transition-colors" />
+          <span className="text-sm">Search conversations...</span>
+          <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 font-mono text-[10px] font-medium text-muted-foreground">
             <span className="text-xs">&#8984;</span>K
           </kbd>
         </Button>

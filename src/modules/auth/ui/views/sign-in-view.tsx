@@ -87,31 +87,33 @@ export const SignInView = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <Card className="overflow-hidden p-0">
+ 
+    <div className="flex flex-col gap-8 w-full max-w-4xl mx-auto py-10 animate-in fade-in zoom-in duration-500">
+      <Card className="overflow-hidden p-0 border-white/10 glass-dark shadow-2xl rounded-2xl">
         <CardContent className="grid p-0 md:grid-cols-2">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="p-6 md:p-8">
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col items-center text-center">
-                  <h1 className="text-2xl font-bold">
-                    Welcome back
+            <form onSubmit={form.handleSubmit(onSubmit)} className="p-8 md:p-12 bg-background/40 backdrop-blur-sm">
+              <div className="flex flex-col gap-8">
+                <div className="flex flex-col items-center text-center gap-2">
+                  <h1 className="text-3xl font-extrabold tracking-tight text-glow">
+                    Welcome Back
                   </h1>
-                  <p className="text-muted-foreground text-balance">
-                    Login to your account
+                  <p className="text-muted-foreground text-sm">
+                    Enter your credentials to access your agents
                   </p>
                 </div>
-                <div className="grid gap-3">
+                <div className="grid gap-4">
                   <FormField
                     control={form.control}
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email</FormLabel>
+                        <FormLabel className="text-xs uppercase tracking-widest font-bold opacity-70">Email Address</FormLabel>
                         <FormControl>
                           <Input
                             type="email"
-                            placeholder="m@example.com"
+                            placeholder="name@example.com"
+                            className="h-12 bg-white/5 border-white/10 rounded-xl focus:ring-primary/50 transition-all"
                             {...field}
                           />
                         </FormControl>
@@ -120,17 +122,18 @@ export const SignInView = () => {
                     )}
                   />
                 </div>
-                <div className="grid gap-3">
+                <div className="grid gap-4">
                   <FormField
                     control={form.control}
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Password</FormLabel>
+                        <FormLabel className="text-xs uppercase tracking-widest font-bold opacity-70">Password</FormLabel>
                         <FormControl>
                           <Input
                             type="password"
-                            placeholder="********"
+                            placeholder="••••••••"
+                            className="h-12 bg-white/5 border-white/10 rounded-xl focus:ring-primary/50 transition-all"
                             {...field}
                           />
                         </FormControl>
@@ -140,20 +143,20 @@ export const SignInView = () => {
                   />
                 </div>
                 {!!error && (
-                  <Alert className="bg-destructive/10 border-none">
+                  <Alert className="bg-destructive/10 border border-destructive/20 rounded-xl">
                     <OctagonAlertIcon className="h-4 w-4 !text-destructive" />
-                    <AlertTitle>{error}</AlertTitle>
+                    <AlertTitle className="text-xs font-semibold">{error}</AlertTitle>
                   </Alert>
                 )}
                 <Button
                   disabled={pending}
                   type="submit"
-                  className="w-full"
+                  className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base shadow-lg shadow-primary/20 transition-all neon-glow"
                 >
-                  Sign in
+                  {pending ? "Signing in..." : "Sign in to Meetoid"}
                 </Button>
-                {/* <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-                  <span className="bg-card text-muted-foreground relative z-10 px-2">
+                <div className="after:border-white/5 relative text-center text-xs uppercase tracking-tighter after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
+                  <span className="bg-transparent text-muted-foreground relative z-10 px-4">
                     Or continue with
                   </span>
                 </div>
@@ -163,42 +166,53 @@ export const SignInView = () => {
                     onClick={() => onSocial("google")}
                     variant="outline"
                     type="button"
-                    className="w-full"
+                    className="w-full h-11 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 transition-all font-semibold"
                   >
-                    <FaGoogle />
+                    <FaGoogle className="mr-2 h-4 w-4 text-red-500" />
+                    Google
                   </Button>
                   <Button
                     disabled={pending}
                     onClick={() => onSocial("github")}
                     variant="outline"
                     type="button"
-                    className="w-full"
+                    className="w-full h-11 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 transition-all font-semibold"
                   >
-                    <FaGithub />
+                    <FaGithub className="mr-2 h-4 w-4 text-white" />
+                    GitHub
                   </Button>
-                </div> */}
+                </div>
                 <div className="text-center text-sm">
                   Don&apos;t have an account?{" "}
-                  <Link href="/sign-up" className="underline underline-offset-4">
-                    Sign up
+                  <Link href="/sign-up" className="text-primary font-bold hover:underline underline-offset-4 tracking-tight">
+                    Create one now
                   </Link>
                 </div>
               </div>
             </form>
           </Form>
 
-          <div className="bg-radial from-sidebar-accent to-sidebar relative hidden md:flex flex-col gap-y-4 items-center justify-center">
-            <img src="/logo.svg" alt="Image" className="h-[92px] w-[92px]" />
-            <p className="text-2xl font-semibold text-white">
-              Meet.AI
-            </p>
+          <div className="bg-linear-to-br from-primary/20 via-sidebar/40 to-background/60 relative hidden md:flex flex-col gap-y-6 items-center justify-center p-12 border-l border-white/5">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--primary)_0%,transparent_70%)] opacity-10" />
+            <div className="relative size-24 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center neon-glow animate-pulse">
+              <img src="/logo.svg" alt="Meetoid Logo" className="size-16 drop-shadow-[0_0_15px_oklch(var(--primary))]" />
+            </div>
+            <div className="z-10 text-center space-y-2">
+              <h2 className="text-4xl font-black tracking-tighter text-white">
+                Meetoid
+              </h2>
+              <p className="text-sm text-balance text-muted-foreground font-medium">
+                The ultimate AI-powered meeting companion for professional teams.
+              </p>
+            </div>
           </div>
         </CardContent>
       </Card>
 
-      <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+      <div className="text-muted-foreground *:[a]:text-primary *:[a]:font-bold text-center text-[10px] uppercase tracking-widest opacity-50 px-12">
+        By continuing, you agree to our <a href="#">Terms</a> & <a href="#">Privacy</a>
       </div>
     </div>
   );
+ 
 };
